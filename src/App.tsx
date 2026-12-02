@@ -131,6 +131,7 @@ export function App() {
           userState={userState}
           onInspectExercise={(ex) => setInspectedExercise(ex)}
           onManualTierSelect={handleManualTierSelect}
+          onOpenBaseline={() => setBaselineOpen(true)}
         />
       )}
 

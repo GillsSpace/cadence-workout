@@ -437,30 +437,24 @@ export const TodayView: React.FC<TodayViewProps> = ({
         </div>
       </section>
 
-      {/* Optional Baseline Prompt */}
-      {!userState.baselineCalibrated && (
-        <button
-          type="button"
-          onClick={onOpenBaseline}
-          className="card-linen"
+      {/* Guided Baseline Test Card */}
+      {!userState.baselineCalibrated ? (
+        <div
+          className="card"
           style={{
-            width: '100%',
-            padding: '12px 15px',
+            padding: '15px 16px',
             marginBottom: '18px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '10px',
-            textAlign: 'left',
+            background: 'linear-gradient(145deg, var(--bg-surface) 60%, var(--sage-soft) 170%)',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '11px' }}>
             <div
               style={{
-                width: 36,
-                height: 36,
-                borderRadius: '11px',
+                width: 38,
+                height: 38,
+                borderRadius: '12px',
                 background: 'var(--sage-soft)',
+                border: '1px solid var(--sage-border)',
                 color: 'var(--sage-deep)',
                 display: 'flex',
                 alignItems: 'center',
@@ -468,20 +462,54 @@ export const TodayView: React.FC<TodayViewProps> = ({
                 flexShrink: 0,
               }}
             >
-              <Gauge size={18} />
+              <Gauge size={19} />
             </div>
-            <div>
-              <div style={{ fontWeight: 700, fontSize: '0.86rem' }}>
-                Fine-Tune Your Starting Baseline
+            <div style={{ flex: 1 }}>
+              <div style={{ fontWeight: 700, fontSize: '0.92rem', marginBottom: '3px' }}>
+                4-Minute Guided Dorm Baseline Test
               </div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--ink-secondary)' }}>
-                Currently Tier 2 (5–20 push-ups) · Tap to customize exact numbers
+              <div
+                style={{
+                  fontSize: '0.78rem',
+                  color: 'var(--ink-secondary)',
+                  lineHeight: 1.4,
+                  marginBottom: '10px',
+                }}
+              >
+                Walks you step-by-step through <strong>Push-ups</strong>,{' '}
+                <strong>90° Wall Sit</strong>, and <strong>Forearm Plank</strong> with form rules,
+                45s rests, and built-in stopwatches.
               </div>
+              <button
+                type="button"
+                onClick={onOpenBaseline}
+                className="btn-sage"
+                style={{ padding: '9px 15px', fontSize: '0.82rem' }}
+              >
+                Start Guided Baseline Test →
+              </button>
             </div>
           </div>
-          <span style={{ fontWeight: 700, color: 'var(--sage-deep)', fontSize: '0.82rem' }}>
-            Tune →
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={onOpenBaseline}
+          className="card-linen"
+          style={{
+            width: '100%',
+            padding: '10px 14px',
+            marginBottom: '18px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            fontSize: '0.8rem',
+          }}
+        >
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', fontWeight: 600 }}>
+            <Gauge size={15} style={{ color: 'var(--sage)' }} /> Baseline Calibrated ✓
           </span>
+          <span style={{ fontWeight: 700, color: 'var(--sage-deep)' }}>Retest Anytime →</span>
         </button>
       )}
 

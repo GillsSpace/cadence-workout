@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Award, Check, ChevronDown, ChevronUp, Info, Lock, Sparkles } from 'lucide-react';
+import { Award, Check, ChevronDown, ChevronUp, Gauge, Info, Lock, Sparkles } from 'lucide-react';
 import { ExerciseFigure } from '../components/ExerciseFigure';
 import { EXERCISES, MOVEMENT_FAMILIES } from '../data/exercises';
 import { Exercise, MovementFamilyId, UserState } from '../types';
@@ -9,12 +9,14 @@ interface MasteryViewProps {
   userState: UserState;
   onInspectExercise: (ex: Exercise) => void;
   onManualTierSelect: (familyId: MovementFamilyId, tier: 1 | 2 | 3 | 4) => void;
+  onOpenBaseline: () => void;
 }
 
 export const MasteryView: React.FC<MasteryViewProps> = ({
   userState,
   onInspectExercise,
   onManualTierSelect,
+  onOpenBaseline,
 }) => {
   const [tab, setTab] = useState<'trees' | 'library'>('trees');
   const [expandedFamily, setExpandedFamily] = useState<MovementFamilyId | null>('horizontal-push');
@@ -42,10 +44,27 @@ export const MasteryView: React.FC<MasteryViewProps> = ({
         <h1 className="font-display" style={{ fontSize: '1.6rem', lineHeight: 1.15 }}>
           Calisthenics Mastery
         </h1>
-        <p style={{ fontSize: '0.85rem', color: 'var(--ink-secondary)', margin: '4px 0 14px' }}>
+        <p style={{ fontSize: '0.85rem', color: 'var(--ink-secondary)', margin: '4px 0 12px' }}>
           Progress automatically as sessions feel strong, or tap any movement to study its animated
           form cues.
         </p>
+
+        <button
+          type="button"
+          onClick={onOpenBaseline}
+          className="btn-secondary"
+          style={{
+            width: '100%',
+            marginBottom: '12px',
+            padding: '10px 14px',
+            fontSize: '0.82rem',
+            background: 'var(--ochre-soft)',
+            borderColor: 'var(--ochre-border)',
+            color: 'var(--ochre-deep)',
+          }}
+        >
+          <Gauge size={15} /> Take 4-Minute Guided Baseline Test
+        </button>
 
         {/* Sub-tab Switcher */}
         <div
