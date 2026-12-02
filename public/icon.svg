@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="116" fill="#F5EFE6"/>
+  <circle cx="256" cy="256" r="188" fill="#EFE6D8"/>
+  <!-- Terracotta Arch -->
+  <path d="M148 344C148 232 196 164 256 164C316 164 364 232 364 344" stroke="#C86D51" stroke-width="40" stroke-linecap="round"/>
+  <!-- Botanical Sage Inner Cadence Arc -->
+  <path d="M198 344C198 268 224 222 256 222C288 222 314 268 314 344" stroke="#5E7D67" stroke-width="32" stroke-linecap="round"/>
+  <!-- Ochre Sun -->
+  <circle cx="256" cy="112" r="26" fill="#D49B4B"/>
+  <!-- Grounded Espresso Horizon -->
+  <line x1="136" y1="388" x2="376" y2="388" stroke="#2B2520" stroke-width="20" stroke-linecap="round"/>
+</svg>
